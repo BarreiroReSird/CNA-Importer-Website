@@ -105,12 +105,24 @@ const totalWidth = computed(
         />
       </g>
     </svg>
+
+    <ol class="flow__stack" aria-label="Fluxo de dados da plataforma">
+      <li v-for="(step, index) in steps" :key="step.title" class="flow__stack-item">
+        <span class="flow__stack-index" aria-hidden="true">{{ index + 1 }}</span>
+        <span class="flow__stack-text">
+          <span class="flow__stack-title">{{ step.title }}</span>
+          <span class="flow__stack-subtitle">{{ step.subtitle }}</span>
+        </span>
+      </li>
+    </ol>
   </div>
 </template>
 
 <style scoped>
 .flow {
+  min-width: 0;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   padding: 0.75rem;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-md);
@@ -122,6 +134,10 @@ const totalWidth = computed(
   width: 100%;
   min-width: 700px;
   height: auto;
+}
+
+.flow__stack {
+  display: none;
 }
 
 .flow__box {
@@ -158,5 +174,61 @@ const totalWidth = computed(
 
 .flow__arrow-head {
   fill: var(--color-accent);
+}
+
+@media (max-width: 900px) {
+  .flow {
+    overflow-x: clip;
+  }
+
+  .flow__svg {
+    display: none;
+  }
+
+  .flow__stack {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .flow__stack-item {
+    display: flex;
+    min-width: 0;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    background: #ffffff;
+  }
+
+  .flow__stack-index {
+    display: inline-grid;
+    flex-shrink: 0;
+    width: 1.6rem;
+    height: 1.6rem;
+    place-items: center;
+    border-radius: var(--radius-pill);
+    background: var(--color-accent-soft);
+    color: var(--color-accent-strong);
+    font-size: var(--text-xs);
+    font-weight: 800;
+  }
+
+  .flow__stack-text {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+  }
+
+  .flow__stack-title {
+    color: var(--color-ink);
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+
+  .flow__stack-subtitle {
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+  }
 }
 </style>

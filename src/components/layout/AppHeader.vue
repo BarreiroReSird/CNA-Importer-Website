@@ -1,30 +1,102 @@
 <script setup>
+import { onMounted, onUnmounted, ref } from 'vue'
 import { navigation } from '../../data/navigation'
+import { project } from '../../data/project'
 import { useScrolled } from '../../composables/useScrolled'
 import { useSmoothScroll } from '../../composables/useSmoothScroll'
+import { useDisclosure } from '../../composables/useDisclosure'
 
 const { isScrolled } = useScrolled()
 const { onNavClick } = useSmoothScroll()
+const { isOpen, close, toggle } = useDisclosure()
+
+const navId = 'primary-navigation'
+const toggleButton = ref(null)
+const headerEl = ref(null)
+let mediaQuery = null
+
+function goTo(id, event) {
+  onNavClick(id, event)
+  close()
+}
+
+function onKeydown(event) {
+  if (event.key === 'Escape' && isOpen.value) {
+    close()
+    toggleButton.value?.focus()
+  }
+}
+
+function onDocumentClick(event) {
+  if (!isOpen.value) return
+  if (headerEl.value && !headerEl.value.contains(event.target)) {
+    close()
+  }
+}
+
+function onMediaChange(event) {
+  if (!event.matches) close()
+}
+
+onMounted(() => {
+  mediaQuery = window.matchMedia('(max-width: 820px)')
+  mediaQuery.addEventListener('change', onMediaChange)
+  document.addEventListener('keydown', onKeydown)
+  document.addEventListener('click', onDocumentClick)
+})
+
+onUnmounted(() => {
+  mediaQuery?.removeEventListener('change', onMediaChange)
+  document.removeEventListener('keydown', onKeydown)
+  document.removeEventListener('click', onDocumentClick)
+})
 </script>
 
 <template>
-  <header class="header" :class="{ 'header--scrolled': isScrolled }" data-site-header>
+  <header
+    ref="headerEl"
+    class="header"
+    :class="{ 'header--scrolled': isScrolled }"
+    data-site-header
+  >
     <div class="container header__inner">
-      <a class="brand" href="#inicio" @click="onNavClick('inicio', $event)">
-        <span class="brand__mark" aria-hidden="true">CNA</span>
+      <a class="brand" href="#inicio" @click="goTo('inicio', $event)">
+        <span class="brand__mark" aria-hidden="true">CNAI</span>
         <span class="brand__text">
-          <span class="brand__name">Análise Estatística</span>
-          <span class="brand__meta">STSI · IPCA</span>
+          <span class="brand__name">{{ project.name }}</span>
+          <span class="brand__meta">{{ project.shortName }}</span>
         </span>
       </a>
 
-      <nav class="nav" aria-label="Navegação principal">
+      <button
+        ref="toggleButton"
+        type="button"
+        class="nav-toggle"
+        :class="{ 'nav-toggle--open': isOpen }"
+        :aria-expanded="isOpen"
+        :aria-label="isOpen ? 'Fechar menu' : 'Abrir menu'"
+        :aria-controls="navId"
+        @click="toggle"
+      >
+        <span class="nav-toggle__bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <nav
+        :id="navId"
+        class="nav"
+        :class="{ 'nav--open': isOpen }"
+        aria-label="Navegação principal"
+      >
         <a
           v-for="item in navigation"
           :key="item.id"
           :href="`#${item.id}`"
           class="nav__link"
-          @click="onNavClick(item.id, $event)"
+          @click="goTo(item.id, $event)"
         >
           {{ item.label }}
         </a>
@@ -53,6 +125,7 @@ const { onNavClick } = useSmoothScroll()
 
 .header__inner {
   display: flex;
+  min-width: 0;
   min-height: var(--header-height);
   align-items: center;
   justify-content: space-between;
@@ -61,6 +134,7 @@ const { onNavClick } = useSmoothScroll()
 
 .brand {
   display: inline-flex;
+  min-width: 0;
   flex-shrink: 0;
   align-items: center;
   gap: 0.7rem;
@@ -100,10 +174,69 @@ const { onNavClick } = useSmoothScroll()
   text-transform: uppercase;
 }
 
+.nav-toggle {
+  display: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.nav-toggle:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+}
+
+.nav-toggle__bars {
+  display: inline-flex;
+  width: 1.25rem;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-toggle__bars > span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: currentColor;
+  transform-origin: center;
+  transition:
+    transform 180ms ease,
+    opacity 150ms ease;
+}
+
+.nav-toggle--open .nav-toggle__bars > span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.nav-toggle--open .nav-toggle__bars > span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle--open .nav-toggle__bars > span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
 .nav {
   display: flex;
+  min-width: 0;
   gap: 0.15rem;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
 }
 
@@ -129,23 +262,96 @@ const { onNavClick } = useSmoothScroll()
   color: var(--color-accent-strong);
 }
 
-@media (max-width: 720px) {
+@media (max-width: 820px) {
   .header__inner {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.35rem;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
     padding-block: 0.55rem;
   }
 
+  .brand {
+    flex: 1 1 auto;
+  }
+
   .brand__text {
-    flex-direction: row;
-    align-items: baseline;
-    gap: 0.45rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
   }
 
   .nav {
-    margin-inline: -0.25rem;
-    padding-bottom: 0.15rem;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    gap: 0.25rem;
+    max-height: calc(100vh - var(--header-height));
+    max-height: calc(100dvh - var(--header-height));
+    padding: 0.7rem clamp(1rem, 5vw, 2.5rem) 0.9rem;
+    border-bottom: 1px solid var(--color-line);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-md);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+
+  .nav--open {
+    display: flex;
+  }
+
+  .nav__link {
+    width: 100%;
+    padding: 0.8rem 0.9rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-base);
+  }
+}
+
+@media (max-width: 380px) {
+  .brand {
+    gap: 0.55rem;
+  }
+
+  .brand__mark {
+    width: 2.2rem;
+    height: 2.2rem;
+    font-size: 0.66rem;
+  }
+
+  .brand__name {
+    font-size: 0.82rem;
+  }
+
+  .brand__meta {
+    font-size: 0.68rem;
+  }
+
+  .nav-toggle {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
+/* Larger, easier-to-target navigation on big screens and Smart TVs. */
+@media (min-width: 1600px) {
+  .nav__link {
+    padding: 0.6rem 0.95rem;
+    font-size: 1rem;
+  }
+
+  .brand__mark {
+    width: 3rem;
+    height: 3rem;
+    font-size: 0.8rem;
   }
 }
 </style>

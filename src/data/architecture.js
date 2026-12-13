@@ -96,8 +96,8 @@ export const architectureTabs = [
       'Desenvolvimento ágil com revisão contínua, validação técnica e integração com a equipa do STSI.',
     practices: [
       {
-        title: 'Git e Pull Requests',
-        description: 'Controlo de versões com revisão de código antes da integração.',
+        title: 'Revisão de código',
+        description: 'Controlo de versões com revisão antes da integração.',
       },
       {
         title: 'Validação de API',

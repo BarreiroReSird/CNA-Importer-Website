@@ -60,7 +60,7 @@ const { onNavClick } = useSmoothScroll()
 <style scoped>
 .hero {
   position: relative;
-  overflow: hidden;
+  overflow: clip;
   padding-block: clamp(3rem, 2rem + 4vw, 5.5rem);
   background:
     radial-gradient(circle at 88% 8%, rgba(11, 107, 138, 0.1), transparent 34%),
@@ -74,6 +74,10 @@ const { onNavClick } = useSmoothScroll()
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr);
   align-items: center;
   gap: clamp(2rem, 1rem + 4vw, 4.5rem);
+}
+
+.hero__content {
+  min-width: 0;
 }
 
 .hero__title {
@@ -145,7 +149,8 @@ const { onNavClick } = useSmoothScroll()
 }
 
 .hero__panel {
-  padding: 1.5rem;
+  min-width: 0;
+  padding: clamp(1.15rem, 1rem + 1vw, 1.75rem);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--radius-lg);
   background:
@@ -199,7 +204,7 @@ const { onNavClick } = useSmoothScroll()
   color: #a9c6d9;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .hero__inner {
     grid-template-columns: 1fr;
   }
@@ -207,11 +212,36 @@ const { onNavClick } = useSmoothScroll()
   .hero__title {
     max-width: 22ch;
   }
+
+  .hero__highlights {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  }
 }
 
 @media (max-width: 480px) {
   .hero__highlights {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero__button {
+    width: 100%;
+  }
+
+  .hero__badges {
+    gap: 0.35rem;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero {
+    padding-block: clamp(1.75rem, 1.2rem + 3vh, 3rem);
   }
 }
 </style>

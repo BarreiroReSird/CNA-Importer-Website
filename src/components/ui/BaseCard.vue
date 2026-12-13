@@ -30,6 +30,7 @@ defineProps({
 <style scoped>
 .card {
   height: 100%;
+  min-width: 0;
   padding: 1.5rem;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-md);

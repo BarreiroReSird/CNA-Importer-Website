@@ -76,6 +76,7 @@ function onKeydown(event, index) {
 <style scoped>
 .tabs {
   display: flex;
+  min-width: 0;
   flex-wrap: wrap;
   gap: 0.4rem;
   padding: 0.35rem;
@@ -85,6 +86,7 @@ function onKeydown(event, index) {
 }
 
 .tabs__button {
+  min-height: 2.6rem;
   padding: 0.55rem 1rem;
   border: 0;
   border-radius: var(--radius-pill);
@@ -108,5 +110,16 @@ function onKeydown(event, index) {
   background: var(--color-surface);
   color: var(--color-accent-strong);
   box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 560px) {
+  .tabs {
+    border-radius: var(--radius-md);
+  }
+
+  .tabs__button {
+    flex: 1 1 auto;
+    padding-inline: 0.75rem;
+  }
 }
 </style>

@@ -25,7 +25,7 @@
   --shadow-md: 0 12px 30px rgba(16, 42, 67, 0.08);
 
   --container: 1120px;
-  --header-height: 76px;
+  --header-height: clamp(76px, 4.75rem, 112px);
 
   --font-sans: "Segoe UI", "Inter", system-ui, -apple-system, BlinkMacSystemFont,
     "Helvetica Neue", Arial, sans-serif;
@@ -35,8 +35,8 @@
   --text-base: 1rem;
   --text-lg: 1.125rem;
   --text-xl: 1.375rem;
-  --text-2xl: clamp(1.6rem, 1.2rem + 1.4vw, 2.15rem);
-  --text-3xl: clamp(2.1rem, 1.4rem + 2.8vw, 3.35rem);
+  --text-2xl: clamp(1.5rem, 1.1rem + 1.5vw, 2.25rem);
+  --text-3xl: clamp(2rem, 1.35rem + 3vw, 3.5rem);
 }
 
 *,
@@ -47,18 +47,23 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
   scroll-padding-top: calc(var(--header-height) + 1rem);
+  scrollbar-gutter: stable;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 820px) {
   :root {
-    --header-height: 104px;
+    --header-height: 68px;
   }
 }
 
 body {
   margin: 0;
-  min-width: 320px;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  overflow-x: clip;
   font-family: var(--font-sans);
   font-size: var(--text-base);
   line-height: 1.65;
@@ -87,6 +92,17 @@ h4 {
   line-height: 1.2;
   letter-spacing: -0.02em;
   text-wrap: balance;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+li,
+a,
+strong {
+  overflow-wrap: break-word;
 }
 
 p {
@@ -127,7 +143,7 @@ svg {
 }
 
 .container {
-  width: min(100% - 2.5rem, var(--container));
+  width: min(100% - clamp(1.5rem, 5vw, 2.5rem), var(--container));
   margin-inline: auto;
 }
 
@@ -145,7 +161,7 @@ svg {
 
 .eyebrow {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.5rem;
   margin-bottom: 0.9rem;
   font-size: var(--text-xs);
@@ -157,8 +173,10 @@ svg {
 
 .eyebrow::before {
   content: "";
+  flex-shrink: 0;
   width: 1.6rem;
   height: 2px;
+  margin-top: 0.55em;
   border-radius: var(--radius-pill);
   background: currentColor;
 }
@@ -212,5 +230,101 @@ svg {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Short landscape viewports (phones on their side, split windows). */
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 721px) {
+  :root {
+    --header-height: 60px;
+  }
+
+  .section {
+    padding-block: clamp(2rem, 1.6rem + 2vh, 3rem);
+  }
+}
+
+/*
+ * Large displays (desktop QHD/4K, ultrawide and Smart TVs).
+ * Scaling the root font keeps the whole rem-based layout readable from a
+ * distance, while the container stays within a comfortable reading width.
+ */
+@media (min-width: 1280px) {
+  html {
+    font-size: 17px;
+  }
+
+  :root {
+    --container: 1160px;
+  }
+}
+
+@media (min-width: 1600px) {
+  html {
+    font-size: 17px;
+  }
+
+  :root {
+    --container: 1200px;
+  }
+}
+
+@media (min-width: 1920px) {
+  html {
+    font-size: 18px;
+  }
+
+  :root {
+    --container: 1280px;
+  }
+}
+
+@media (min-width: 2560px) {
+  html {
+    font-size: 20px;
+  }
+
+  :root {
+    --container: 1440px;
+  }
+}
+
+@media (min-width: 3200px) {
+  html {
+    font-size: 22px;
+  }
+
+  :root {
+    --container: 1560px;
+  }
+}
+
+@media (min-width: 3840px) {
+  html {
+    font-size: 24px;
+  }
+
+  :root {
+    --container: 1680px;
+  }
+}
+
+@media (min-width: 5120px) {
+  html {
+    font-size: 28px;
+  }
+
+  :root {
+    --container: 2000px;
+  }
+}
+
+@media (min-width: 7000px) {
+  html {
+    font-size: 32px;
+  }
+
+  :root {
+    --container: 2400px;
   }
 }

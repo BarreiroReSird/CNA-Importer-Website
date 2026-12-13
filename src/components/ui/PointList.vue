@@ -46,6 +46,7 @@ defineProps({
 
 .point-list__item {
   display: flex;
+  min-width: 0;
   align-items: flex-start;
   gap: 0.6rem;
 }
@@ -80,6 +81,7 @@ defineProps({
 }
 
 .point-list__text {
+  min-width: 0;
   font-size: var(--text-sm);
   color: var(--color-ink-soft);
 }

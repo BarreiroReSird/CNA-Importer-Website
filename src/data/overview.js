@@ -2,7 +2,7 @@ export const overview = {
   eyebrow: 'Contexto e propósito',
   title: 'Do processo manual a uma base centralizada',
   description:
-    'O tratamento dos dados do CNA dependia de ficheiros cumulativos MS Access por fase e de folhas de cálculo. O objetivo foi substituir esse fluxo disperso por uma plataforma web única no STSI do IPCA, partindo de uma prova de conceito inicial reestruturada e expandida.',
+    'O tratamento dos dados do CNA dependia de ficheiros cumulativos MS Access por fase e de folhas de cálculo. O objetivo foi substituir esse fluxo disperso por uma plataforma web única, pensada para um departamento do IPCA, partindo de uma prova de conceito inicial reestruturada e expandida.',
   problem: {
     title: 'Ponto de partida',
     intro: 'Um processo com valor, mas difícil de manter e comparar.',

@@ -27,10 +27,7 @@ const roles = roleSection.roles.map((role) => ({
           <template #header>
             <div class="role-card__top">
               <h3 class="role-card__title">{{ role.label }}</h3>
-              <Badge
-                :label="role.badge"
-                :tone="role.badge === 'Individual' ? 'accent' : 'neutral'"
-              />
+              <Badge :label="role.badge" :tone="role.tone" />
             </div>
             <p class="role-card__description">{{ role.description }}</p>
           </template>
@@ -51,7 +48,14 @@ const roles = roleSection.roles.map((role) => ({
       </ul>
 
       <div class="role__closing">
-        <p class="role__closing-text">{{ roleSection.closing }}</p>
+        <div>
+          <p class="role__closing-text">{{ roleSection.closing }}</p>
+          <p class="role__supervision">
+            <strong>{{ roleSection.supervision.title }}:</strong>
+            {{ roleSection.supervision.name }}.
+            {{ roleSection.supervision.description }}
+          </p>
+        </div>
         <div class="role__stack">
           <p class="role__stack-label">Tecnologias principais</p>
           <ul class="role__stack-list">
@@ -68,8 +72,14 @@ const roles = roleSection.roles.map((role) => ({
 <style scoped>
 .role__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   gap: 1.25rem;
+}
+
+.role__grid > *,
+.impact-grid > *,
+.role__closing > * {
+  min-width: 0;
 }
 
 .role-card {
@@ -97,7 +107,7 @@ const roles = roleSection.roles.map((role) => ({
 
 .impact-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: 1.25rem;
   margin-top: 1.25rem;
 }
@@ -145,6 +155,17 @@ const roles = roleSection.roles.map((role) => ({
   color: var(--color-ink);
 }
 
+.role__supervision {
+  margin-top: 0.7rem;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.role__supervision strong {
+  color: var(--color-ink-soft);
+}
+
 .role__stack-label {
   margin-bottom: 0.55rem;
   font-size: var(--text-xs);
@@ -161,18 +182,7 @@ const roles = roleSection.roles.map((role) => ({
 }
 
 @media (max-width: 900px) {
-  .role__grid,
   .role__closing {
-    grid-template-columns: 1fr;
-  }
-
-  .impact-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (max-width: 640px) {
-  .impact-grid {
     grid-template-columns: 1fr;
   }
 }
