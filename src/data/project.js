@@ -1,6 +1,7 @@
 export const project = {
-  name: 'Plataforma de Análise Estatística do CNA',
-  shortName: 'CNA · STSI IPCA',
+  name: 'Projeto C.N.A.Importer',
+  platformName: 'Plataforma de Análise Estatística do CNA',
+  shortName: 'STSI · IPCA',
   context: 'Estágio curricular',
   course: 'Licenciatura em Engenharia de Sistemas Informáticos',
   institution: 'Instituto Politécnico do Cávado e do Ave',
@@ -9,7 +10,7 @@ export const project = {
     eyebrow: 'Estágio curricular · Engenharia de Sistemas Informáticos · STSI · IPCA',
     title: 'Os dados do Concurso Nacional de Acesso, claros para quem decide.',
     description:
-      'Uma plataforma web que centraliza a importação, o tratamento e a leitura estatística dos dados do CNA. Substitui ficheiros MS Access por fase e folhas de cálculo dispersas por um fluxo único, determinístico e rastreável.',
+      'A Plataforma de Análise Estatística do CNA foi pensada para um departamento do IPCA e centraliza a importação, o tratamento e a leitura estatística dos dados do concurso. Substitui ficheiros MS Access por fase e folhas de cálculo dispersas por um fluxo único, determinístico e rastreável.',
     primaryCta: { label: 'Explorar funcionalidades', target: 'funcionalidades' },
     secondaryCta: { label: 'Ver arquitetura', target: 'arquitetura' },
     badges: ['Vue.js 3', 'C# .NET 10', 'SQL Server', 'Dados do CNA'],
@@ -31,5 +32,5 @@ export const project = {
     'Vitest',
   ],
   publicNote:
-    'Apresentação pública ao nível funcional, arquitetural e conceptual. Código-fonte, infraestrutura interna e dados institucionais não são expostos.',
+    'Projeto desenvolvido no STSI do IPCA, com a plataforma destinada a um departamento do IPCA. Apresentação pública ao nível funcional, arquitetural e conceptual. Código-fonte, infraestrutura interna e dados institucionais não são expostos.',
 }
