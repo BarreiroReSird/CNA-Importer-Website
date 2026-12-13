@@ -54,11 +54,17 @@ import ExpandableItem from '../ui/ExpandableItem.vue'
 .features__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  align-items: start;
   gap: 1.25rem;
 }
 
-.features__grid > * {
+.features__grid > *,
+.features__grid .feature-card {
   min-width: 0;
+}
+
+.features__grid .feature-card {
+  height: auto;
 }
 
 .feature-card {

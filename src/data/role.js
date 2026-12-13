@@ -34,6 +34,23 @@ export const roleSection = {
     name: 'Engenheiro Luís Mendonça',
     description: 'Acompanhamento técnico ao longo de todo o desenvolvimento.',
   },
+  team: {
+    label: 'Equipa e orientação',
+    members: [
+      {
+        name: 'Carlos Barreiro',
+        role: 'Programador · Licenciado em Engenharia de Sistemas Informáticos',
+      },
+      {
+        name: 'Júlio Pereira',
+        role: 'Programador · Licenciado em Engenharia Informática Médica',
+      },
+      {
+        name: 'Luís Mendonça',
+        role: 'Orientador de Estágio · Diretor do STSI',
+      },
+    ],
+  },
   impacts: [
     {
       title: 'Decisão mais rápida',

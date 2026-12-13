@@ -65,6 +65,16 @@ const roles = roleSection.roles.map((role) => ({
           </ul>
         </div>
       </div>
+
+      <div class="team">
+        <p class="team__label">{{ roleSection.team.label }}</p>
+        <ul class="team__grid">
+          <li v-for="member in roleSection.team.members" :key="member.name" class="team-card">
+            <p class="team-card__name">{{ member.name }}</p>
+            <p class="team-card__role">{{ member.role }}</p>
+          </li>
+        </ul>
+      </div>
     </div>
   </section>
 </template>
@@ -179,6 +189,49 @@ const roles = roleSection.roles.map((role) => ({
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
+}
+
+.team {
+  margin-top: 1.25rem;
+}
+
+.team__label {
+  margin-bottom: 0.7rem;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.team__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.85rem;
+}
+
+.team__grid > * {
+  min-width: 0;
+}
+
+.team-card {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.team-card__name {
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.team-card__role {
+  margin-top: 0.2rem;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--color-muted);
 }
 
 @media (max-width: 900px) {

@@ -29,10 +29,10 @@ export const features = [
     index: '02',
     title: 'Taxas reais de ocupação',
     summary:
-      'Métricas corrigidas para refletir colocações reais, em vez de leituras baseadas apenas em preferências.',
+      'Métricas corrigidas para refletir colocações efetivadas, e não apenas preferências expressas.',
     highlights: [
       { strong: 'Cálculo automático', text: 'e determinístico das taxas de ocupação.' },
-      { strong: 'Preferências vs. colocações reais', text: 'com regras explícitas de correção.' },
+      { strong: 'Preferências vs. colocações efetivadas', text: 'com regras explícitas de correção.' },
       { strong: 'Variações por fase', text: 'e análise da perda de candidatos.' },
     ],
     details: [
@@ -46,7 +46,7 @@ export const features = [
     index: '03',
     title: 'Importação assíncrona e resiliente',
     summary:
-      'Ingestão de ficheiros legados sem bloquear a interface, com estado visível e cancelamento seguro.',
+      'Motor de importação de ficheiros .mdb legados sem bloquear a interface, com estado visível e cancelamento seguro.',
     highlights: [
       { strong: 'Processamento assíncrono', text: 'com cancelamento seguro.' },
       { strong: 'Tolerância a dados legados', text: 'valores nulos e tipos inconsistentes.' },
