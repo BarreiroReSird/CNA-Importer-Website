@@ -7,6 +7,7 @@ import { useLocale } from '../../composables/useLocale'
 import { useScrolled } from '../../composables/useScrolled'
 import { useSmoothScroll } from '../../composables/useSmoothScroll'
 import { useDisclosure } from '../../composables/useDisclosure'
+import SocialLinks from './SocialLinks.vue'
 
 const { isScrolled } = useScrolled()
 const { onNavClick } = useSmoothScroll()
@@ -71,7 +72,34 @@ onUnmounted(() => {
         </span>
       </a>
 
+      <nav
+        :id="navId"
+        class="nav"
+        :class="{ 'nav--open': isOpen }"
+        :aria-label="ui.mainNav"
+      >
+        <a
+          v-for="item in navigation"
+          :key="item.id"
+          :href="`#${item.id}`"
+          class="nav__link"
+          @click="goTo(item.id, $event)"
+        >
+          {{ item.label }}
+        </a>
+      </nav>
+
       <div class="header__actions">
+        <SocialLinks variant="light" class="header__social" />
+        <button
+          type="button"
+          class="locale-toggle"
+          :aria-label="ui.switchLanguage"
+          :lang="locale === 'pt' ? 'en' : 'pt-PT'"
+          @click="toggleLocale"
+        >
+          {{ locale === 'pt' ? 'EN' : 'PT' }}
+        </button>
         <button
           ref="toggleButton"
           type="button"
@@ -89,32 +117,6 @@ onUnmounted(() => {
           </span>
         </button>
       </div>
-
-      <nav
-        :id="navId"
-        class="nav"
-        :class="{ 'nav--open': isOpen }"
-        :aria-label="ui.mainNav"
-      >
-        <a
-          v-for="item in navigation"
-          :key="item.id"
-          :href="`#${item.id}`"
-          class="nav__link"
-          @click="goTo(item.id, $event)"
-        >
-          {{ item.label }}
-        </a>
-        <button
-          type="button"
-          class="nav__link locale-toggle"
-          :aria-label="ui.switchLanguage"
-          :lang="locale === 'pt' ? 'en' : 'pt-PT'"
-          @click="toggleLocale"
-        >
-          {{ locale === 'pt' ? 'EN' : 'PT' }}
-        </button>
-      </nav>
     </div>
   </header>
 </template>
@@ -138,20 +140,20 @@ onUnmounted(() => {
 }
 
 .header__inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr);
   min-width: 0;
   min-height: var(--header-height);
   align-items: center;
-  justify-content: space-between;
   gap: 1.5rem;
 }
 
 .brand {
   display: inline-flex;
   min-width: 0;
-  flex-shrink: 0;
   align-items: center;
   gap: 0.7rem;
+  justify-self: start;
   text-decoration: none;
 }
 
@@ -194,17 +196,34 @@ onUnmounted(() => {
 
 .header__actions {
   display: flex;
-  flex-shrink: 0;
   align-items: center;
+  justify-self: end;
   gap: 0.5rem;
 }
 
+.header__social {
+  align-self: center;
+}
+
 .locale-toggle {
+  padding: 0.45rem 0.7rem;
   border: 0;
+  border-radius: var(--radius-pill);
   background: transparent;
+  color: var(--color-ink-soft);
   font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
   text-align: left;
   cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.locale-toggle:hover {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
 }
 
 .locale-toggle:focus-visible,
@@ -272,6 +291,7 @@ onUnmounted(() => {
 .nav {
   display: flex;
   min-width: 0;
+  justify-self: center;
   gap: 0.15rem;
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -303,6 +323,7 @@ onUnmounted(() => {
 
 @media (max-width: 820px) {
   .header__inner {
+    display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
