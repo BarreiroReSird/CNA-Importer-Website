@@ -11,6 +11,7 @@ const { onNavClick } = useSmoothScroll()
     <div class="container footer__grid">
       <div>
         <p class="footer__name">{{ project.name }}</p>
+        <p class="footer__platform">{{ project.platformName }}</p>
         <p class="footer__meta">
           {{ project.department }} · {{ project.institution }}
         </p>
@@ -49,12 +50,23 @@ const { onNavClick } = useSmoothScroll()
   padding-bottom: 2.5rem;
 }
 
+.footer__grid > * {
+  min-width: 0;
+}
+
 .footer__name {
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.2rem;
   color: #ffffff;
   font-size: var(--text-lg);
   font-weight: 700;
   letter-spacing: -0.01em;
+}
+
+.footer__platform {
+  margin-bottom: 0.7rem;
+  color: #8fd0e6;
+  font-size: var(--text-sm);
+  font-weight: 600;
 }
 
 .footer__meta {

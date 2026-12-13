@@ -55,6 +55,11 @@ const { problem, solution, principles } = overview
   gap: 1.25rem;
 }
 
+.overview__grid > *,
+.principles > * {
+  min-width: 0;
+}
+
 .overview__tag {
   display: inline-block;
   margin-bottom: 0.7rem;
@@ -88,7 +93,7 @@ const { problem, solution, principles } = overview
 
 .principles {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
   gap: 1rem;
   margin-top: 2rem;
   padding: 1.25rem;
@@ -124,15 +129,13 @@ const { problem, solution, principles } = overview
 }
 
 @media (max-width: 900px) {
-  .overview__grid,
-  .principles {
+  .overview__grid {
     grid-template-columns: 1fr 1fr;
   }
 }
 
 @media (max-width: 600px) {
-  .overview__grid,
-  .principles {
+  .overview__grid {
     grid-template-columns: 1fr;
   }
 }

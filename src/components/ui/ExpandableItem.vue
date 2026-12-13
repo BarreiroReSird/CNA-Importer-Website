@@ -47,6 +47,7 @@ const panelId = `expandable-${useId()}`
 .expandable__trigger {
   display: flex;
   width: 100%;
+  min-width: 0;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;

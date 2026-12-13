@@ -125,7 +125,8 @@ const { activeId, selectTab } = useTabs(architectureTabs)
 }
 
 .arch__panel {
-  padding: clamp(1.25rem, 1rem + 1.2vw, 2rem);
+  min-width: 0;
+  padding: clamp(1.15rem, 0.9rem + 1.2vw, 2rem);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-lg);
   background: linear-gradient(180deg, #fbfdfe 0%, #ffffff 100%);
@@ -164,9 +165,15 @@ const { activeId, selectTab } = useTabs(architectureTabs)
 
 .layer-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
   gap: 0.85rem;
   margin-top: 1.5rem;
+}
+
+.layer-grid > *,
+.practice-grid > *,
+.challenge-grid > * {
+  min-width: 0;
 }
 
 .layer-card__top {
@@ -239,7 +246,7 @@ const { activeId, selectTab } = useTabs(architectureTabs)
 
 .practice-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   gap: 0.85rem;
 }
 
@@ -276,7 +283,7 @@ const { activeId, selectTab } = useTabs(architectureTabs)
 
 .challenge-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
   gap: 0.85rem;
 }
 
@@ -289,12 +296,5 @@ const { activeId, selectTab } = useTabs(architectureTabs)
   font-size: var(--text-xs);
   line-height: 1.6;
   color: var(--color-muted);
-}
-
-@media (max-width: 720px) {
-  .layer-grid,
-  .practice-grid {
-    grid-template-columns: 1fr;
-  }
 }
 </style>
