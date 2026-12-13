@@ -87,6 +87,7 @@ onUnmounted(() => {
         >
           {{ item.label }}
         </a>
+        <SocialLinks variant="light" class="nav__social" />
       </nav>
 
       <div class="header__actions">
@@ -126,6 +127,7 @@ onUnmounted(() => {
   position: sticky;
   top: 0;
   z-index: 50;
+  padding-top: env(safe-area-inset-top);
   border-bottom: 1px solid transparent;
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(10px);
@@ -218,12 +220,18 @@ onUnmounted(() => {
   cursor: pointer;
   transition:
     background-color 150ms ease,
-    color 150ms ease;
+    color 150ms ease,
+    transform 150ms ease;
 }
 
 .locale-toggle:hover {
   background: var(--color-accent-soft);
   color: var(--color-accent-strong);
+  transform: translateY(-1px);
+}
+
+.locale-toggle:active {
+  transform: translateY(0);
 }
 
 .locale-toggle:focus-visible,
@@ -313,12 +321,21 @@ onUnmounted(() => {
   text-decoration: none;
   transition:
     background-color 150ms ease,
-    color 150ms ease;
+    color 150ms ease,
+    transform 120ms ease;
 }
 
 .nav__link:hover {
   background: var(--color-accent-soft);
   color: var(--color-accent-strong);
+}
+
+.nav__link:active {
+  transform: scale(0.98);
+}
+
+.nav__social {
+  display: none;
 }
 
 @media (max-width: 820px) {
@@ -346,16 +363,17 @@ onUnmounted(() => {
   }
 
   .nav {
-    position: absolute;
-    top: 100%;
+    position: fixed;
+    top: calc(var(--header-height) + env(safe-area-inset-top));
     left: 0;
-    right: 0;
+    z-index: 49;
     display: none;
     flex-direction: column;
     gap: 0.25rem;
+    width: 100vw;
     max-height: calc(100vh - var(--header-height));
     max-height: calc(100dvh - var(--header-height));
-    padding: 0.7rem clamp(1rem, 5vw, 2.5rem) 0.9rem;
+    padding: 0.7rem 0 0.9rem;
     border-bottom: 1px solid var(--color-line);
     background: var(--color-surface);
     box-shadow: var(--shadow-md);
@@ -373,6 +391,27 @@ onUnmounted(() => {
     padding: 0.8rem 0.9rem;
     border-radius: var(--radius-sm);
     font-size: var(--text-base);
+    text-align: right;
+  }
+
+  .nav__social {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 0.4rem;
+    padding: 0.9rem 0.9rem 0.2rem;
+    border-top: 1px solid var(--color-line);
+  }
+}
+
+@media (max-width: 820px) {
+  .header__social {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .header__actions {
+    gap: 0.35rem;
   }
 }
 

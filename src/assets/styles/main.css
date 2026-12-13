@@ -234,7 +234,7 @@ svg {
 }
 
 /* Short landscape viewports (phones on their side, split windows). */
-@media (max-height: 480px) and (orientation: landscape) and (min-width: 721px) {
+@media (max-height: 480px) and (orientation: landscape) {
   :root {
     --header-height: 60px;
   }

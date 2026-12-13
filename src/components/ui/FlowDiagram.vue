@@ -14,9 +14,9 @@ const descriptionId = `flow-description-${uid}`
 const markerId = `flow-arrow-${uid}`
 
 const boxWidth = 200
-const boxHeight = 104
+const boxHeight = 64
 const gap = 40
-const boxY = 30
+const boxY = 12
 
 const nodes = computed(() =>
   props.steps.map((step, index) => ({
@@ -34,7 +34,7 @@ const totalWidth = computed(
   <div class="flow">
     <svg
       class="flow__svg"
-      :viewBox="`0 0 ${totalWidth} 164`"
+      :viewBox="`0 0 ${totalWidth} 88`"
       role="img"
       :aria-labelledby="`${titleId} ${descriptionId}`"
     >
@@ -64,31 +64,31 @@ const totalWidth = computed(
           class="flow__box"
         />
         <circle
-          :cx="node.x + 26"
-          :cy="boxY + 24"
+          :cx="node.x + 22"
+          :cy="boxY + boxHeight / 2"
           r="11"
           class="flow__index"
         />
         <text
-          :x="node.x + 26"
-          :y="boxY + 28"
+          :x="node.x + 22"
+          :y="boxY + boxHeight / 2 + 4"
           text-anchor="middle"
           class="flow__index-text"
         >
           {{ index + 1 }}
         </text>
         <text
-          :x="node.x + boxWidth / 2"
-          :y="boxY + 66"
-          text-anchor="middle"
+          :x="node.x + 42"
+          :y="boxY + 26"
+          text-anchor="start"
           class="flow__title"
         >
           {{ node.title }}
         </text>
         <text
-          :x="node.x + boxWidth / 2"
-          :y="boxY + 88"
-          text-anchor="middle"
+          :x="node.x + 42"
+          :y="boxY + 44"
+          text-anchor="start"
           class="flow__subtitle"
         >
           {{ node.subtitle }}

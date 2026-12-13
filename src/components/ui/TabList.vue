@@ -86,7 +86,7 @@ function onKeydown(event, index) {
 }
 
 .tabs__button {
-  min-height: 2.6rem;
+  min-height: 2.75rem;
   padding: 0.55rem 1rem;
   border: 0;
   border-radius: var(--radius-pill);

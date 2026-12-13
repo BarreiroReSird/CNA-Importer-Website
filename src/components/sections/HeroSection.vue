@@ -121,6 +121,10 @@ const { onNavClick } = useSmoothScroll()
   transform: translateY(-1px);
 }
 
+.hero__button:active {
+  transform: translateY(0);
+}
+
 .hero__button--primary {
   background: var(--color-bg-deep);
   color: #ffffff;
