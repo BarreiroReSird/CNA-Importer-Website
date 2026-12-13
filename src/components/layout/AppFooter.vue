@@ -2,6 +2,7 @@
 import { project } from '../../data/project'
 import { ui } from '../../data/ui'
 import { useSmoothScroll } from '../../composables/useSmoothScroll'
+import SocialLinks from './SocialLinks.vue'
 
 const year = new Date().getFullYear()
 const { onNavClick } = useSmoothScroll()
@@ -13,9 +14,8 @@ const { onNavClick } = useSmoothScroll()
       <div>
         <p class="footer__name">{{ project.name }}</p>
         <p class="footer__platform">{{ project.platformName }}</p>
-        <p class="footer__meta">
-          {{ project.department }} · {{ project.institution }}
-        </p>
+        <p class="footer__meta">{{ project.department }}</p>
+        <p class="footer__meta">{{ project.institution }}</p>
         <p class="footer__meta">
           {{ project.context }} · {{ project.course }}
         </p>
@@ -33,6 +33,7 @@ const { onNavClick } = useSmoothScroll()
 
     <div class="container footer__bottom">
       <p>© {{ year }} · {{ project.department }}</p>
+      <SocialLinks />
       <p>{{ ui.footerNote }}</p>
     </div>
   </footer>
