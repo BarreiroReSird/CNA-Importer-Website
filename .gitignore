@@ -17,6 +17,7 @@ lerna-debug.log*
 
 # Caches and coverage
 .vite
+.wrangler
 .cache
 coverage
 
