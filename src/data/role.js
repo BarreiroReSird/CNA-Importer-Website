@@ -77,7 +77,7 @@ const messages = {
     eyebrow: 'Role in the project and impact',
     title: 'A decision-support tool, built as a team',
     description:
-      'Developed during an internship at the STSI of IPCA, the project had its overall monorepo structure defined jointly by Carlos Barreiro and Júlio Pereira. The backend was fully handled by Carlos Barreiro, while the frontend was developed in equal collaboration between both.',
+      'Developed during an internship at the IPCA STSI, the project had its overall monorepo structure defined jointly by Carlos Barreiro and Júlio Pereira. The backend was fully handled by Carlos Barreiro, while the frontend was developed in equal partnership between the two.',
     roles: [
       {
         label: 'Overall architecture',
@@ -109,7 +109,7 @@ const messages = {
     supervision: {
       title: 'Supervision',
       name: 'Engineer Luís Mendonça',
-      description: 'Technical guidance throughout the whole development.',
+      description: 'Technical guidance throughout the entire development process.',
     },
     team: {
       label: 'Team and supervision',
@@ -143,7 +143,7 @@ const messages = {
       },
     ],
     closing:
-      'The C.N.A.Importer Project turns a manual and scattered process into a common analysis base, destined for another internal area of IPCA and ready to evolve with its needs. Review, integration and the move to production were supported by the STSI technical team.',
+      'The C.N.A.Importer Project turns a manual and scattered process into a shared analytical base, intended for another internal area of IPCA and ready to evolve with its needs. Review, integration and the move to production were supported by the STSI technical team.',
   },
 }
 

@@ -62,7 +62,7 @@ const messages = {
   },
   en: {
     eyebrow: 'Context and purpose',
-    title: 'From a manual process to a centralised base',
+    title: 'From a manual process to a centralised data base',
     description:
       'CNA data handling relied on cumulative MS Access files per phase and on spreadsheets. The goal was to replace that scattered flow with a single web platform, developed at the IPCA STSI for another internal area of the institute, starting from an initial proof of concept that was restructured and expanded.',
     beforeLabel: 'Before',

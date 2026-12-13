@@ -90,7 +90,7 @@ const messages = {
         index: '01',
         title: 'Interactive statistical dashboards',
         summary:
-          'Immediate reading of the CNA at three levels: overall view, institutional (IPCA) and granular detail by course.',
+          'An immediate overview of the CNA at three levels: overall view, institutional (IPCA) and granular detail by course.',
         highlights: [
           { strong: 'Filters by school year', text: 'and application phase.' },
           { strong: 'Overall, IPCA and per-course views', text: 'in a simple navigation.' },
@@ -99,7 +99,7 @@ const messages = {
         details: [
           'Initial seats, reallocated seats, placed candidates and additional seats.',
           'Distribution of preferences from the 1st to the 6th choice and satisfaction index.',
-          'Cut-off scores and ranking of origin secondary schools.',
+          'Cut-off scores and ranking of secondary schools of origin.',
         ],
         detailLabel: 'See detailed indicators',
       },
@@ -128,7 +128,7 @@ const messages = {
           'Import engine for legacy .mdb files that never blocks the interface, with visible status and safe cancellation.',
         highlights: [
           { strong: 'Asynchronous processing', text: 'with safe cancellation.' },
-          { strong: 'Tolerance to legacy data', text: 'null values and inconsistent types.' },
+          { strong: 'Tolerance for legacy data', text: 'null values and inconsistent types.' },
           { strong: 'Upsert', text: 'to update without duplicating records.' },
         ],
         details: [

@@ -168,7 +168,7 @@ const messages = {
       },
     },
     flowSteps: [
-      { title: 'Legacy .mdb files', subtitle: 'Legacy data' },
+      { title: '.mdb files', subtitle: 'Legacy data' },
       { title: 'SQL Server', subtitle: 'Persistence and T-SQL' },
       { title: 'REST API', subtitle: 'C# .NET 10' },
       { title: 'Vue.js 3', subtitle: 'Interface' },
@@ -279,7 +279,7 @@ const messages = {
     challenges: {
       title: 'Technical challenges overcome',
       description:
-        'One-off solutions that reduced operational fragility and kept the platform simple to evolve.',
+        'Targeted solutions that reduced operational fragility and kept the platform simple to evolve.',
       items: [
         {
           title: 'Irregular legacy data',
