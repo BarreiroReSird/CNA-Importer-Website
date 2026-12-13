@@ -5,7 +5,7 @@ const messages = {
     eyebrow: 'Contexto e propósito',
     title: 'Do processo manual a uma base centralizada',
     description:
-      'O tratamento dos dados do CNA dependia de ficheiros cumulativos MS Access por fase e de folhas de cálculo. O objetivo foi substituir esse fluxo disperso por uma plataforma web única, pensada para um departamento do IPCA, desenvolvida a partir de uma prova de conceito inicial reestruturada e expandida.',
+      'O tratamento dos dados do CNA dependia de ficheiros cumulativos MS Access por fase e de folhas de cálculo. O objetivo foi substituir esse fluxo disperso por uma plataforma web única, desenvolvida no STSI do IPCA para outra área interna do instituto, a partir de uma prova de conceito inicial reestruturada e expandida.',
     beforeLabel: 'Antes',
     afterLabel: 'Depois',
     principlesLabel: 'Princípios orientadores da plataforma',
@@ -64,7 +64,7 @@ const messages = {
     eyebrow: 'Context and purpose',
     title: 'From a manual process to a centralised base',
     description:
-      'CNA data handling relied on cumulative MS Access files per phase and on spreadsheets. The goal was to replace that scattered flow with a single web platform, designed for an IPCA department, developed from an initial proof of concept that was restructured and expanded.',
+      'CNA data handling relied on cumulative MS Access files per phase and on spreadsheets. The goal was to replace that scattered flow with a single web platform, developed at the IPCA STSI for another internal area of the institute, starting from an initial proof of concept that was restructured and expanded.',
     beforeLabel: 'Before',
     afterLabel: 'After',
     principlesLabel: 'Guiding principles of the platform',
