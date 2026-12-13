@@ -4,7 +4,7 @@ import { nextTick, ref } from 'vue'
 const props = defineProps({
   tabs: { type: Array, required: true },
   activeId: { type: String, required: true },
-  label: { type: String, default: 'Secções' },
+  label: { type: String, default: 'Sections' },
   tabIdPrefix: { type: String, default: 'tab' },
   panelIdPrefix: { type: String, default: 'panel' },
 })

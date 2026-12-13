@@ -1,9 +1,10 @@
 <script setup>
+import { computed } from 'vue'
 import { project } from '../../data/project'
 import { useSmoothScroll } from '../../composables/useSmoothScroll'
 import Badge from '../ui/Badge.vue'
 
-const { hero } = project
+const hero = computed(() => project.value.hero)
 const { onNavClick } = useSmoothScroll()
 </script>
 
@@ -33,15 +34,15 @@ const { onNavClick } = useSmoothScroll()
           </a>
         </div>
 
-        <ul class="hero__badges" aria-label="Tecnologias e contexto">
+        <ul class="hero__badges" :aria-label="hero.badgesLabel">
           <li v-for="badge in hero.badges" :key="badge">
             <Badge :label="badge" tone="neutral" />
           </li>
         </ul>
       </div>
 
-      <aside class="hero__panel" aria-label="Destaques da plataforma">
-        <p class="hero__panel-eyebrow">Em resumo</p>
+      <aside class="hero__panel" :aria-label="hero.panelLabel">
+        <p class="hero__panel-eyebrow">{{ hero.panelEyebrow }}</p>
         <ul class="hero__highlights">
           <li v-for="highlight in hero.highlights" :key="highlight.value" class="hero__highlight">
             <span class="hero__value">{{ highlight.value }}</span>
@@ -49,8 +50,7 @@ const { onNavClick } = useSmoothScroll()
           </li>
         </ul>
         <p class="hero__panel-note">
-          Dados do CNA tratados com regras de negócio explícitas e leitura por ano
-          letivo, fase e curso.
+          {{ hero.panelNote }}
         </p>
       </aside>
     </div>

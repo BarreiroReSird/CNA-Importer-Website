@@ -2,6 +2,8 @@
 import { onMounted, onUnmounted, ref } from 'vue'
 import { navigation } from '../../data/navigation'
 import { project } from '../../data/project'
+import { ui } from '../../data/ui'
+import { useLocale } from '../../composables/useLocale'
 import { useScrolled } from '../../composables/useScrolled'
 import { useSmoothScroll } from '../../composables/useSmoothScroll'
 import { useDisclosure } from '../../composables/useDisclosure'
@@ -9,6 +11,7 @@ import { useDisclosure } from '../../composables/useDisclosure'
 const { isScrolled } = useScrolled()
 const { onNavClick } = useSmoothScroll()
 const { isOpen, close, toggle } = useDisclosure()
+const { locale, toggleLocale } = useLocale()
 
 const navId = 'primary-navigation'
 const toggleButton = ref(null)
@@ -68,28 +71,30 @@ onUnmounted(() => {
         </span>
       </a>
 
-      <button
-        ref="toggleButton"
-        type="button"
-        class="nav-toggle"
-        :class="{ 'nav-toggle--open': isOpen }"
-        :aria-expanded="isOpen"
-        :aria-label="isOpen ? 'Fechar menu' : 'Abrir menu'"
-        :aria-controls="navId"
-        @click="toggle"
-      >
-        <span class="nav-toggle__bars" aria-hidden="true">
-          <span></span>
-          <span></span>
-          <span></span>
-        </span>
-      </button>
+      <div class="header__actions">
+        <button
+          ref="toggleButton"
+          type="button"
+          class="nav-toggle"
+          :class="{ 'nav-toggle--open': isOpen }"
+          :aria-expanded="isOpen"
+          :aria-label="isOpen ? ui.closeMenu : ui.openMenu"
+          :aria-controls="navId"
+          @click="toggle"
+        >
+          <span class="nav-toggle__bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
 
       <nav
         :id="navId"
         class="nav"
         :class="{ 'nav--open': isOpen }"
-        aria-label="Navegação principal"
+        :aria-label="ui.mainNav"
       >
         <a
           v-for="item in navigation"
@@ -100,6 +105,15 @@ onUnmounted(() => {
         >
           {{ item.label }}
         </a>
+        <button
+          type="button"
+          class="nav__link locale-toggle"
+          :aria-label="ui.switchLanguage"
+          :lang="locale === 'pt' ? 'en' : 'pt-PT'"
+          @click="toggleLocale"
+        >
+          {{ locale === 'pt' ? 'EN' : 'PT' }}
+        </button>
       </nav>
     </div>
   </header>
@@ -156,14 +170,18 @@ onUnmounted(() => {
 
 .brand__text {
   display: flex;
+  min-width: 0;
   flex-direction: column;
   line-height: 1.2;
 }
 
 .brand__name {
+  overflow: hidden;
   color: var(--color-ink);
   font-size: var(--text-sm);
   font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .brand__meta {
@@ -172,6 +190,27 @@ onUnmounted(() => {
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+.header__actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.locale-toggle {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.locale-toggle:focus-visible,
+.nav-toggle:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 .nav-toggle {

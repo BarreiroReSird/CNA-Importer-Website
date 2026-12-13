@@ -29,7 +29,7 @@ const { activeId, selectTab } = useTabs(architectureTabs)
         class="arch__tabs"
         :tabs="architectureTabs"
         :active-id="activeId"
-        label="Secções de arquitetura"
+        :label="architectureSection.tabsLabel"
         @select="selectTab"
       />
 
@@ -51,6 +51,9 @@ const { activeId, selectTab } = useTabs(architectureTabs)
         <FlowDiagram
           v-if="tab.id === 'fluxo'"
           :steps="flowSteps"
+          :title="architectureSection.flowLabels.title"
+          :description="architectureSection.flowLabels.description"
+          :list-label="architectureSection.flowLabels.listLabel"
           class="arch__diagram"
         />
 
