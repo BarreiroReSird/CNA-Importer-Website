@@ -1,0 +1,102 @@
+<script setup>
+import { project } from '../../data/project'
+import { useSmoothScroll } from '../../composables/useSmoothScroll'
+
+const year = new Date().getFullYear()
+const { onNavClick } = useSmoothScroll()
+</script>
+
+<template>
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <p class="footer__name">{{ project.name }}</p>
+        <p class="footer__meta">
+          {{ project.department }} · {{ project.institution }}
+        </p>
+        <p class="footer__meta">
+          {{ project.context }} · {{ project.course }}
+        </p>
+      </div>
+
+      <div class="footer__note">
+        <p>{{ project.publicNote }}</p>
+        <a class="footer__top" href="#inicio" @click="onNavClick('inicio', $event)">
+          Voltar ao topo
+          <span aria-hidden="true">↑</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>© {{ year }} · {{ project.department }}</p>
+      <p>Apresentação pública · Sem ligações a sistemas internos</p>
+    </div>
+  </footer>
+</template>
+
+<style scoped>
+.footer {
+  padding-top: clamp(2.5rem, 2rem + 2vw, 4rem);
+  background: var(--color-bg-deep);
+  color: #c9d8e5;
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 2rem;
+  padding-bottom: 2.5rem;
+}
+
+.footer__name {
+  margin-bottom: 0.6rem;
+  color: #ffffff;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.footer__meta {
+  font-size: var(--text-sm);
+  color: #a9bfd1;
+}
+
+.footer__note p {
+  max-width: 32rem;
+  font-size: var(--text-sm);
+  color: #c9d8e5;
+}
+
+.footer__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  color: #ffffff;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer__top:hover {
+  text-decoration: underline;
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: var(--text-xs);
+  color: #98b0c3;
+}
+
+@media (max-width: 760px) {
+  .footer__grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
