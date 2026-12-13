@@ -1,4 +1,5 @@
 <script setup>
+import { computed } from 'vue'
 import { roleSection } from '../../data/role'
 import { project } from '../../data/project'
 import SectionHeader from '../ui/SectionHeader.vue'
@@ -6,10 +7,12 @@ import BaseCard from '../ui/BaseCard.vue'
 import Badge from '../ui/Badge.vue'
 import PointList from '../ui/PointList.vue'
 
-const roles = roleSection.roles.map((role) => ({
-  ...role,
-  points: role.points.map((text) => ({ text })),
-}))
+const roles = computed(() =>
+  roleSection.value.roles.map((role) => ({
+    ...role,
+    points: role.points.map((text) => ({ text })),
+  })),
+)
 </script>
 
 <template>
@@ -35,7 +38,7 @@ const roles = roleSection.roles.map((role) => ({
         </BaseCard>
       </div>
 
-      <ul class="impact-grid" aria-label="Impacto da plataforma">
+      <ul class="impact-grid" :aria-label="roleSection.impactLabel">
         <li v-for="(impact, index) in roleSection.impacts" :key="impact.title">
           <BaseCard tone="soft" class="impact-card">
             <span class="impact-card__index" aria-hidden="true">
@@ -57,7 +60,7 @@ const roles = roleSection.roles.map((role) => ({
           </p>
         </div>
         <div class="role__stack">
-          <p class="role__stack-label">Tecnologias principais</p>
+          <p class="role__stack-label">{{ roleSection.stackLabel }}</p>
           <ul class="role__stack-list">
             <li v-for="technology in project.stack" :key="technology">
               <Badge :label="technology" tone="neutral" />
