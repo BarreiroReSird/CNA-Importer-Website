@@ -27,7 +27,7 @@ defineProps({
       </span>
       <p class="point-list__text">
         <strong v-if="item.strong">{{ item.strong }}</strong>
-        <template v-if="item.strong && item.text"> </template>
+        <template v-if="item.strong && item.text">{{ ' ' }}</template>
         <template v-if="item.text">{{ item.text }}</template>
       </p>
     </li>
