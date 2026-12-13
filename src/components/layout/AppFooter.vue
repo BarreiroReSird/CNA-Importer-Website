@@ -1,5 +1,6 @@
 <script setup>
 import { project } from '../../data/project'
+import { ui } from '../../data/ui'
 import { useSmoothScroll } from '../../composables/useSmoothScroll'
 
 const year = new Date().getFullYear()
@@ -23,7 +24,7 @@ const { onNavClick } = useSmoothScroll()
       <div class="footer__note">
         <p>{{ project.publicNote }}</p>
         <a class="footer__top" href="#inicio" @click="onNavClick('inicio', $event)">
-          Voltar ao topo
+          {{ ui.backToTop }}
           <span aria-hidden="true">↑</span>
         </a>
       </div>
@@ -31,7 +32,7 @@ const { onNavClick } = useSmoothScroll()
 
     <div class="container footer__bottom">
       <p>© {{ year }} · {{ project.department }}</p>
-      <p>Apresentação pública · Sem ligações a sistemas internos</p>
+      <p>{{ ui.footerNote }}</p>
     </div>
   </footer>
 </template>
