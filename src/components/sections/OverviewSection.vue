@@ -21,7 +21,7 @@ const principles = computed(() => overview.value.principles)
       />
 
       <div class="overview__grid">
-        <BaseCard tone="soft">
+        <BaseCard tone="soft" v-reveal>
           <template #header>
             <span class="overview__tag overview__tag--warning">{{ overview.beforeLabel }}</span>
             <h3 class="overview__card-title">{{ problem.title }}</h3>
@@ -30,7 +30,7 @@ const principles = computed(() => overview.value.principles)
           <PointList :items="problem.points" tone="warning" />
         </BaseCard>
 
-        <BaseCard tone="accent">
+        <BaseCard tone="accent" v-reveal="90">
           <template #header>
             <span class="overview__tag overview__tag--accent">{{ overview.afterLabel }}</span>
             <h3 class="overview__card-title">{{ solution.title }}</h3>
@@ -41,7 +41,12 @@ const principles = computed(() => overview.value.principles)
       </div>
 
       <ul class="principles" :aria-label="overview.principlesLabel">
-        <li v-for="principle in principles" :key="principle.label" class="principle">
+        <li
+          v-for="(principle, index) in principles"
+          :key="principle.label"
+          class="principle"
+          v-reveal="index * 70"
+        >
           <span class="principle__dot" aria-hidden="true"></span>
           <p class="principle__label">{{ principle.label }}</p>
           <p class="principle__description">{{ principle.description }}</p>

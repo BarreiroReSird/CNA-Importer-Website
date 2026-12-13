@@ -222,6 +222,34 @@ svg {
   transform: translateY(0);
 }
 
+/*
+ * Scroll reveal: one-shot opacity/transform animation.
+ * `backwards` fill hides the element during --reveal-delay, then releases
+ * it so hover/focus transitions on the same element keep working.
+ */
+.reveal {
+  animation: reveal-in 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

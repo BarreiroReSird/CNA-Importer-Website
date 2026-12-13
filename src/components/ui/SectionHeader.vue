@@ -13,7 +13,7 @@ defineProps({
 </script>
 
 <template>
-  <header class="section-header" :class="`section-header--${align}`">
+  <header class="section-header" :class="`section-header--${align}`" v-reveal>
     <p v-if="eyebrow" class="eyebrow">{{ eyebrow }}</p>
     <h2 :id="titleId" class="section-header__title">{{ title }}</h2>
     <p v-if="description" class="section-header__description">{{ description }}</p>
