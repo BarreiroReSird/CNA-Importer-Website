@@ -100,9 +100,13 @@ const { onNavClick } = useSmoothScroll()
   font-size: var(--text-sm);
   font-weight: 600;
   text-decoration: none;
+  transition:
+    color 0.15s ease,
+    transform 0.2s ease;
 }
 
 .footer__top:hover {
+  transform: translateX(3px);
   text-decoration: underline;
 }
 

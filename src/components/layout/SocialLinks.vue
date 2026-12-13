@@ -49,13 +49,18 @@ const icons = {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  padding: 0.5rem;
+  margin: -0.5rem;
   color: #98b0c3;
-  transition: color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    transform 0.15s ease;
 }
 
 .social__link:hover,
 .social__link:focus-visible {
   color: #ffffff;
+  transform: scale(1.15);
 }
 
 .social--light .social__link {

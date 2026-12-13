@@ -32,9 +32,13 @@ const panelId = `expandable-${useId()}`
         </svg>
       </span>
     </button>
-    <div v-show="isOpen" :id="panelId" class="expandable__panel">
-      <slot />
-    </div>
+    <Transition name="expandable">
+      <div v-if="isOpen" :id="panelId" class="expandable__panel">
+        <div class="expandable__panel-inner">
+          <slot />
+        </div>
+      </div>
+    </Transition>
   </div>
 </template>
 
@@ -76,6 +80,26 @@ const panelId = `expandable-${useId()}`
 }
 
 .expandable__panel {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.expandable__panel-inner {
+  min-height: 0;
+  overflow: hidden;
   padding: 0.35rem 0 0.15rem;
+}
+
+.expandable-enter-active,
+.expandable-leave-active {
+  transition:
+    grid-template-rows 0.32s ease,
+    opacity 0.28s ease;
+}
+
+.expandable-enter-from,
+.expandable-leave-to {
+  grid-template-rows: 0fr;
+  opacity: 0;
 }
 </style>

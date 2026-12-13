@@ -136,12 +136,6 @@ const principles = computed(() => overview.value.principles)
   color: var(--color-muted);
 }
 
-@media (max-width: 900px) {
-  .overview__grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
 @media (max-width: 600px) {
   .overview__grid {
     grid-template-columns: 1fr;
