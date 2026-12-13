@@ -3,6 +3,9 @@ import { computed, useId } from 'vue'
 
 const props = defineProps({
   steps: { type: Array, required: true },
+  title: { type: String, required: true },
+  description: { type: String, required: true },
+  listLabel: { type: String, required: true },
 })
 
 const uid = useId()
@@ -35,11 +38,8 @@ const totalWidth = computed(
       role="img"
       :aria-labelledby="`${titleId} ${descriptionId}`"
     >
-      <title :id="titleId">Fluxo de dados da plataforma</title>
-      <desc :id="descriptionId">
-        Diagrama em quatro etapas: ficheiros .mdb, SQL Server, API REST em C#
-        .NET 10 e interface Vue.js 3.
-      </desc>
+      <title :id="titleId">{{ title }}</title>
+      <desc :id="descriptionId">{{ description }}</desc>
 
       <defs>
         <marker
@@ -106,7 +106,7 @@ const totalWidth = computed(
       </g>
     </svg>
 
-    <ol class="flow__stack" aria-label="Fluxo de dados da plataforma">
+    <ol class="flow__stack" :aria-label="listLabel">
       <li v-for="(step, index) in steps" :key="step.title" class="flow__stack-item">
         <span class="flow__stack-index" aria-hidden="true">{{ index + 1 }}</span>
         <span class="flow__stack-text">

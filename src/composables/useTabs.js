@@ -1,16 +1,17 @@
-import { computed, ref } from 'vue'
+import { computed, ref, toValue } from 'vue'
 
 export function useTabs(tabs, initialId) {
-  const activeId = ref(initialId ?? tabs[0]?.id ?? null)
+  const list = computed(() => toValue(tabs) ?? [])
+  const activeId = ref(initialId ?? list.value[0]?.id ?? null)
 
   const activeIndex = computed(() =>
-    tabs.findIndex((tab) => tab.id === activeId.value),
+    list.value.findIndex((tab) => tab.id === activeId.value),
   )
 
-  const activeTab = computed(() => tabs[activeIndex.value] ?? null)
+  const activeTab = computed(() => list.value[activeIndex.value] ?? null)
 
   function selectTab(id) {
-    if (tabs.some((tab) => tab.id === id)) {
+    if (list.value.some((tab) => tab.id === id)) {
       activeId.value = id
     }
   }
