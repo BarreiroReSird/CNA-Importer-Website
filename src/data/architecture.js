@@ -108,8 +108,9 @@ export const architectureTabs = [
         description: 'Testes unitários no frontend para proteger comportamentos-chave.',
       },
       {
-        title: 'Docker e entrega contínua',
-        description: 'Ambientes consistentes e integração com a equipa do STSI.',
+        title: 'Contentores, orquestração e CI/CD',
+        description:
+          'Transição para a infraestrutura do STSI com ambientes em contentores e integração e entrega contínuas.',
       },
     ],
   },
