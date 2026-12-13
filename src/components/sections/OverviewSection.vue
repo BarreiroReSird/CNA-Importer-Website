@@ -1,10 +1,13 @@
 <script setup>
+import { computed } from 'vue'
 import { overview } from '../../data/overview'
 import SectionHeader from '../ui/SectionHeader.vue'
 import BaseCard from '../ui/BaseCard.vue'
 import PointList from '../ui/PointList.vue'
 
-const { problem, solution, principles } = overview
+const problem = computed(() => overview.value.problem)
+const solution = computed(() => overview.value.solution)
+const principles = computed(() => overview.value.principles)
 </script>
 
 <template>
@@ -20,7 +23,7 @@ const { problem, solution, principles } = overview
       <div class="overview__grid">
         <BaseCard tone="soft">
           <template #header>
-            <span class="overview__tag overview__tag--warning">Antes</span>
+            <span class="overview__tag overview__tag--warning">{{ overview.beforeLabel }}</span>
             <h3 class="overview__card-title">{{ problem.title }}</h3>
             <p class="overview__card-intro">{{ problem.intro }}</p>
           </template>
@@ -29,7 +32,7 @@ const { problem, solution, principles } = overview
 
         <BaseCard tone="accent">
           <template #header>
-            <span class="overview__tag overview__tag--accent">Depois</span>
+            <span class="overview__tag overview__tag--accent">{{ overview.afterLabel }}</span>
             <h3 class="overview__card-title">{{ solution.title }}</h3>
             <p class="overview__card-intro">{{ solution.intro }}</p>
           </template>
@@ -37,7 +40,7 @@ const { problem, solution, principles } = overview
         </BaseCard>
       </div>
 
-      <ul class="principles" aria-label="Princípios orientadores da plataforma">
+      <ul class="principles" :aria-label="overview.principlesLabel">
         <li v-for="principle in principles" :key="principle.label" class="principle">
           <span class="principle__dot" aria-hidden="true"></span>
           <p class="principle__label">{{ principle.label }}</p>
