@@ -54,9 +54,9 @@ const messages = {
     department: 'Information Technology and Systems Services (STSI)',
     hero: {
       eyebrow: 'Curricular internship · Information Systems Engineering · STSI · IPCA',
-      title: 'National Access Contest data, clear for those who decide.',
+      title: 'National Access Contest data, clear for decision-makers.',
       description:
-        'The CNA Statistical Analysis Platform was developed at the IPCA STSI for another internal area of the institute and centralises the import, processing and statistical reading of contest data. It replaces per-phase MS Access files and scattered spreadsheets with a single, deterministic and traceable flow.',
+        'The CNA Statistical Analysis Platform was developed at the IPCA STSI for another internal area of the institute and centralises the import, processing and statistical analysis of contest data. It replaces per-phase MS Access files and scattered spreadsheets with a single, deterministic and traceable flow.',
       primaryCta: { label: 'Explore features', target: 'funcionalidades' },
       secondaryCta: { label: 'View architecture', target: 'arquitetura' },
       badges: ['Vue.js 3', 'C# .NET 10', 'SQL Server', 'CNA data'],
@@ -83,7 +83,7 @@ const messages = {
       'Vitest',
     ],
     publicNote:
-      'Project developed at the IPCA STSI, with the platform destined for another internal area of the institute, without public identification. Public presentation at the functional, architectural and conceptual level. Source code, internal infrastructure and institutional data are not disclosed.',
+      'Project developed at the IPCA STSI, with the platform intended for another internal area of the institute, without public identification. Public presentation at the functional, architectural and conceptual level. Source code, internal infrastructure and institutional data are not disclosed.',
     transitionNote:
       'From August 2026, IPCA adopts the designation Cávado and Ave Polytechnic University (UPCA).',
   },
