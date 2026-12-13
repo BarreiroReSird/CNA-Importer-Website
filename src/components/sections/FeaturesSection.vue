@@ -22,9 +22,10 @@ import ExpandableItem from '../ui/ExpandableItem.vue'
 
       <div class="features__grid">
         <BaseCard
-          v-for="feature in features"
+          v-for="(feature, index) in features"
           :key="feature.id"
           class="feature-card"
+          v-reveal="index * 90"
         >
           <template #header>
             <div class="feature__top">

@@ -11,7 +11,7 @@ const { onNavClick } = useSmoothScroll()
 <template>
   <section id="inicio" class="hero" aria-labelledby="hero-title">
     <div class="container hero__inner">
-      <div class="hero__content">
+      <div class="hero__content" v-reveal>
         <p class="eyebrow">{{ hero.eyebrow }}</p>
         <h1 id="hero-title" class="hero__title">{{ hero.title }}</h1>
         <p class="hero__description">{{ hero.description }}</p>
@@ -41,7 +41,7 @@ const { onNavClick } = useSmoothScroll()
         </ul>
       </div>
 
-      <aside class="hero__panel" :aria-label="hero.panelLabel">
+      <aside class="hero__panel" :aria-label="hero.panelLabel" v-reveal="140">
         <p class="hero__panel-eyebrow">{{ hero.panelEyebrow }}</p>
         <ul class="hero__highlights">
           <li v-for="highlight in hero.highlights" :key="highlight.value" class="hero__highlight">

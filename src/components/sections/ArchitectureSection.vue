@@ -50,6 +50,7 @@ const { activeId, selectTab } = useTabs(architectureTabs)
 
         <FlowDiagram
           v-if="tab.id === 'fluxo'"
+          v-reveal
           :steps="flowSteps"
           :title="architectureSection.flowLabels.title"
           :description="architectureSection.flowLabels.description"
@@ -63,6 +64,7 @@ const { activeId, selectTab } = useTabs(architectureTabs)
             :key="layer.title"
             padding="compact"
             class="layer-card"
+            v-reveal="index * 70"
           >
             <div class="layer-card__top">
               <span class="layer-card__index" aria-hidden="true">
@@ -86,11 +88,12 @@ const { activeId, selectTab } = useTabs(architectureTabs)
 
         <div v-if="tab.practices" class="practice-grid">
           <BaseCard
-            v-for="practice in tab.practices"
+            v-for="(practice, index) in tab.practices"
             :key="practice.title"
             tone="soft"
             padding="compact"
             class="practice-card"
+            v-reveal="index * 70"
           >
             <h4 class="practice-card__title">{{ practice.title }}</h4>
             <p class="practice-card__description">{{ practice.description }}</p>
@@ -107,11 +110,12 @@ const { activeId, selectTab } = useTabs(architectureTabs)
         </div>
         <div class="challenge-grid">
           <BaseCard
-            v-for="challenge in architectureChallenges.items"
+            v-for="(challenge, index) in architectureChallenges.items"
             :key="challenge.title"
             tone="soft"
             padding="compact"
             class="challenge-card"
+            v-reveal="index * 70"
           >
             <h4 class="challenge-card__title">{{ challenge.title }}</h4>
             <p class="challenge-card__description">{{ challenge.description }}</p>

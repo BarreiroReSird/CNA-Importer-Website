@@ -8,8 +8,9 @@ import Badge from '../ui/Badge.vue'
 import PointList from '../ui/PointList.vue'
 
 const roles = computed(() =>
-  roleSection.value.roles.map((role) => ({
+  roleSection.value.roles.map((role, index) => ({
     ...role,
+    revealDelay: index * 90,
     points: role.points.map((text) => ({ text })),
   })),
 )
@@ -26,7 +27,7 @@ const roles = computed(() =>
       />
 
       <div class="role__grid">
-        <BaseCard v-for="role in roles" :key="role.label" class="role-card">
+        <BaseCard v-for="role in roles" :key="role.label" class="role-card" v-reveal="role.revealDelay">
           <template #header>
             <div class="role-card__top">
               <h3 class="role-card__title">{{ role.label }}</h3>
@@ -39,7 +40,11 @@ const roles = computed(() =>
       </div>
 
       <ul class="impact-grid" :aria-label="roleSection.impactLabel">
-        <li v-for="(impact, index) in roleSection.impacts" :key="impact.title">
+        <li
+          v-for="(impact, index) in roleSection.impacts"
+          :key="impact.title"
+          v-reveal="index * 80"
+        >
           <BaseCard tone="soft" class="impact-card">
             <span class="impact-card__index" aria-hidden="true">
               {{ String(index + 1).padStart(2, '0') }}
@@ -50,7 +55,7 @@ const roles = computed(() =>
         </li>
       </ul>
 
-      <div class="role__closing">
+      <div class="role__closing" v-reveal>
         <div>
           <p class="role__closing-text">{{ roleSection.closing }}</p>
           <p class="role__supervision">
@@ -71,7 +76,12 @@ const roles = computed(() =>
       <div class="team">
         <p class="team__label">{{ roleSection.team.label }}</p>
         <ul class="team__grid">
-          <li v-for="member in roleSection.team.members" :key="member.name" class="team-card">
+          <li
+            v-for="(member, index) in roleSection.team.members"
+            :key="member.name"
+            class="team-card"
+            v-reveal="index * 70"
+          >
             <p class="team-card__name">{{ member.name }}</p>
             <p class="team-card__role">{{ member.role }}</p>
           </li>
