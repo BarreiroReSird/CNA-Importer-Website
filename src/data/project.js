@@ -13,7 +13,7 @@ const messages = {
       eyebrow: 'Estágio curricular · Engenharia de Sistemas Informáticos · STSI · IPCA',
       title: 'Os dados do Concurso Nacional de Acesso, claros para quem decide.',
       description:
-        'A Plataforma de Análise Estatística do CNA foi pensada para um departamento do IPCA e centraliza a importação, o tratamento e a leitura estatística dos dados do concurso. Substitui ficheiros MS Access por fase e folhas de cálculo dispersas por um fluxo único, determinístico e rastreável.',
+        'A Plataforma de Análise Estatística do CNA foi desenvolvida no STSI do IPCA para outra área interna do instituto e centraliza a importação, o tratamento e a leitura estatística dos dados do concurso. Substitui ficheiros MS Access por fase e folhas de cálculo dispersas por um fluxo único, determinístico e rastreável.',
       primaryCta: { label: 'Explorar funcionalidades', target: 'funcionalidades' },
       secondaryCta: { label: 'Ver arquitetura', target: 'arquitetura' },
       badges: ['Vue.js 3', 'C# .NET 10', 'SQL Server', 'Dados do CNA'],
@@ -40,7 +40,9 @@ const messages = {
       'Vitest',
     ],
     publicNote:
-      'Projeto desenvolvido no STSI do IPCA, com a plataforma destinada a um departamento do IPCA. Apresentação pública ao nível funcional, arquitetural e conceptual. Código-fonte, infraestrutura interna e dados institucionais não são expostos.',
+      'Projeto desenvolvido no STSI do IPCA, com a plataforma destinada a outra área interna do instituto, sem identificação pública. Apresentação pública ao nível funcional, arquitetural e conceptual. Código-fonte, infraestrutura interna e dados institucionais não são expostos.',
+    transitionNote:
+      'A partir de agosto de 2026, o IPCA passa a designar-se Universidade Politécnica do Cávado e do Ave (UPCA).',
   },
   en: {
     name: 'C.N.A.Importer Project',
@@ -54,7 +56,7 @@ const messages = {
       eyebrow: 'Curricular internship · Information Systems Engineering · STSI · IPCA',
       title: 'National Access Contest data, clear for those who decide.',
       description:
-        'The CNA Statistical Analysis Platform was designed for an IPCA department and centralises the import, processing and statistical reading of contest data. It replaces per-phase MS Access files and scattered spreadsheets with a single, deterministic and traceable flow.',
+        'The CNA Statistical Analysis Platform was developed at the IPCA STSI for another internal area of the institute and centralises the import, processing and statistical reading of contest data. It replaces per-phase MS Access files and scattered spreadsheets with a single, deterministic and traceable flow.',
       primaryCta: { label: 'Explore features', target: 'funcionalidades' },
       secondaryCta: { label: 'View architecture', target: 'arquitetura' },
       badges: ['Vue.js 3', 'C# .NET 10', 'SQL Server', 'CNA data'],
@@ -81,7 +83,9 @@ const messages = {
       'Vitest',
     ],
     publicNote:
-      'Project developed at the STSI of IPCA, with the platform destined for an IPCA department. Public presentation at the functional, architectural and conceptual level. Source code, internal infrastructure and institutional data are not disclosed.',
+      'Project developed at the IPCA STSI, with the platform destined for another internal area of the institute, without public identification. Public presentation at the functional, architectural and conceptual level. Source code, internal infrastructure and institutional data are not disclosed.',
+    transitionNote:
+      'From August 2026, IPCA adopts the designation Cávado and Ave Polytechnic University (UPCA).',
   },
 }
 

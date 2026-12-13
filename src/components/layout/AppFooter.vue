@@ -19,6 +19,7 @@ const { onNavClick } = useSmoothScroll()
         <p class="footer__meta">
           {{ project.context }} · {{ project.course }}
         </p>
+        <p class="footer__meta footer__meta--note">{{ project.transitionNote }}</p>
       </div>
 
       <div class="footer__note">
@@ -73,6 +74,14 @@ const { onNavClick } = useSmoothScroll()
 .footer__meta {
   font-size: var(--text-sm);
   color: #a9bfd1;
+}
+
+.footer__meta--note {
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: var(--text-xs);
+  color: #98b0c3;
 }
 
 .footer__note p {

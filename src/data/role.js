@@ -71,7 +71,7 @@ const messages = {
       },
     ],
     closing:
-      'O Projeto C.N.A.Importer transforma um processo manual e disperso numa base de análise comum, pronta para evoluir com as necessidades do departamento do IPCA que a utiliza. A revisão, a integração e a passagem a produção foram apoiadas pela equipa técnica do STSI.',
+      'O Projeto C.N.A.Importer transforma um processo manual e disperso numa base de análise comum, destinada a outra área interna do IPCA e pronta para evoluir com as suas necessidades. A revisão, a integração e a passagem a produção foram apoiadas pela equipa técnica do STSI.',
   },
   en: {
     eyebrow: 'Role in the project and impact',
@@ -143,7 +143,7 @@ const messages = {
       },
     ],
     closing:
-      'The C.N.A.Importer Project turns a manual and scattered process into a common analysis base, ready to evolve with the needs of the IPCA department that uses it. Review, integration and the move to production were supported by the STSI technical team.',
+      'The C.N.A.Importer Project turns a manual and scattered process into a common analysis base, destined for another internal area of IPCA and ready to evolve with its needs. Review, integration and the move to production were supported by the STSI technical team.',
   },
 }
 
