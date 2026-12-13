@@ -55,8 +55,7 @@ const roles = computed(() =>
           <p class="role__closing-text">{{ roleSection.closing }}</p>
           <p class="role__supervision">
             <strong>{{ roleSection.supervision.title }}:</strong>
-            {{ roleSection.supervision.name }}.
-            {{ roleSection.supervision.description }}
+            {{ ' ' }}{{ roleSection.supervision.name }}. {{ roleSection.supervision.description }}
           </p>
         </div>
         <div class="role__stack">
