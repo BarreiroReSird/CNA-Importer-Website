@@ -2,6 +2,8 @@
 
 Landing page pública de apresentação da **Plataforma de Análise Estatística do Concurso Nacional de Acesso (CNA)**, desenvolvida no âmbito de estágio curricular da Licenciatura em Engenharia de Sistemas Informáticos junto dos Serviços de Tecnologias e Sistemas de Informação (STSI) do IPCA.
 
+**Site:** https://cnai.grushq.workers.dev/
+
 ## Desenvolvimento
 
 ```bash
